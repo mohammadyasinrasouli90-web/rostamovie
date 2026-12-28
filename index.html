@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080807">
+<title>رستم | فیلم سینمایی</title><link rel="stylesheet" href="style.css">
+<style>
+html,body{height:100%;margin:0;overflow:hidden}.site-shell{height:100%;display:flex;flex-direction:column}.header{flex:0 0 76px}.page-frame{width:100%;flex:1;min-height:0;border:0;background:#080807}.footer{flex:0 0 auto;padding-top:8px;padding-bottom:8px}.sound{cursor:pointer;min-width:94px}.sound.off{color:#aaa;border-color:#555}.music-hint{position:fixed;z-index:20;bottom:62px;right:20px;max-width:min(360px,calc(100% - 40px));background:#21160e;border:1px solid #d8ad58;color:#f4eee3;padding:10px 15px;border-radius:8px;box-shadow:0 8px 30px #000;display:none}.music-hint.show{display:block}.music-hint button{margin-right:10px;background:#8e1713;color:white;border:1px solid #d8ad58;padding:5px 12px;border-radius:4px}
+@media(max-width:760px){.header{flex-basis:68px}.sound{display:block;padding:3px 8px;min-width:70px;font-size:12px}.brand b{font-size:24px}.footer{font-size:10px}}
+</style></head>
+<body><div class="site-shell">
+<header class="header"><a class="brand" href="home.html" target="pageFrame"><span class="brand-mark">♞</span><span><b>رستم</b><small>فیلم سینمایی</small></span></a>
+<button class="menu" id="menu" aria-label="باز کردن منو">☰</button>
+<nav id="nav"><a href="home.html" target="pageFrame" class="active">⌂ خانه</a><a href="story.html" target="pageFrame">▤ داستان</a><a href="news.html" target="pageFrame">▣ اخبار</a><a href="team.html" target="pageFrame">♟ تیم سازنده</a></nav>
+<button class="sound" id="soundBtn" type="button">♫ روشن</button></header>
+<iframe class="page-frame" name="pageFrame" id="pageFrame" src="home.html?embed=1" title="محتوای سایت رستم"></iframe>
+<footer class="footer"><span>🎞 ✉ ◎</span><span>Rostam Movie © 2025</span><span>رستم؛ فراتر از یک قهرمان</span></footer></div>
+<audio id="themeAudio" preload="auto" loop src="assets/epic-theme.mp3"></audio>
+<div class="music-hint" id="musicHint">مرورگر اجازه پخش خودکار نداد. برای شروع موسیقی دکمه روشن را بزنید.</div>
+<script>
+const audio=document.getElementById('themeAudio'),btn=document.getElementById('soundBtn'),hint=document.getElementById('musicHint');
+let optedOut=localStorage.getItem('rostamMusicOff')==='1';
+function paint(){btn.textContent=optedOut?'♫ خاموش':'♫ روشن';btn.classList.toggle('off',optedOut)}
+async function startMusic(){if(optedOut)return;try{await audio.play();hint.classList.remove('show')}catch(e){hint.classList.add('show')}}
+btn.addEventListener('click',async()=>{if(!audio.paused){audio.pause();optedOut=true;localStorage.setItem('rostamMusicOff','1')}else{optedOut=false;localStorage.setItem('rostamMusicOff','0');await startMusic()}paint()});
+paint();if(!optedOut){startMusic();}
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>nav.classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('#nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');nav.classList.remove('open')}));
+</script></body></html>
